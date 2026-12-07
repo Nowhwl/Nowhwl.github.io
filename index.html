@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HWIWON KIM – Portfolio</title>
   <style>
     body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
-    img { max-width: 100%; height: auto; margin: 16px 0; }
+    canvas { max-width: 100%; height: auto !important; display: block; margin: 16px 0; }
   </style>
 </head>
 <body>
   <h1>HWIWON KIM</h1>
   <p>.</p>
 
-  <h2>GENERAATIVE ART 1</h2>
-  <p>.</p>
-  <img src="work1.jpg" alt="작품 설명">
-  <img src="work2.jpg" alt="작품 설명">
+  <h2>Generative Art basd on Birth</h2>
+  <p>Year, medium (e.g. p5.js, generative code)</p>
+  <div id="sketch"></div>
+  <p>Write a short description of the work here: the concept, the rules or algorithm behind it, and what you wanted to explore.</p>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="sketch.js"></script>
 </body>
 </html>
