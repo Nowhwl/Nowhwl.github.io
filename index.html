@@ -1,4 +1,5 @@
- <!DOCTYPE html>
+ 
+    <!DOCTYPE html>
     <html lang="en">
     <head>
       <meta charset="UTF-8">
@@ -6,31 +7,28 @@
       <title>HWIWON KIM – Portfolio</title>
       <style>
         body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
-        .art-frame {
-          width: 100%;
-          aspect-ratio: 1 / 1;
-          border: none;
-          display: block;
-          margin: 16px 0;
-          background: #000000;
+        .work-link {
+          display: inline-block;
+          margin: 8px 0;
+          padding: 8px 14px;
+          border: 1px solid #111;
+          color: #111;
+          text-decoration: none;
         }
+        .work-link:hover { background: #111; color: #fff; }
       </style>
     </head>
     <body>
       <h1>HWIWON KIM</h1>
       <p>.</p>
 
-      <h2>Generative Art 1 Based on Birth</h2>
-      <p>2026, Generative Code (HTML5 Canvas / JavaScript)</p>
-      <div id="sketch">
-        <iframe
-          class="art-frame"
-          src="Generative%20Art%201%20Based%20on%20Birth.html"
-          title="Generative Art 1 Based on Birth"
-          loading="lazy"
-        ></iframe>
-      </div>
-      <p>Write a short description of the work here: the concept, the rules or algorithm behind it, and what you
-      wanted to explore.</p>
+      <h2>Works</h2>
+      <ul>
+        <li>
+          <a class="work-link" href="./Generative%20Art%201%20Based%20on%20Birth.html">
+            Generative Art 1 Based on Birth →
+          </a>
+        </li>
+      </ul>
     </body>
     </html>
