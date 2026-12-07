@@ -1061,6 +1061,9 @@ let speedBtn;
 let randomBtn;
 let clearBtn;
 let exportBtn;
+let infoBtn;
+let infoOverlay;
+let infoCloseBtn;
 let statusMsg;
 
 function showStatus(msg) {
@@ -1079,7 +1082,7 @@ function clearTraceBuffer() {
 
 function applySeed(seedStr) {
   if (!isValidDate8(seedStr)) {
-    showStatus("유효한 8자리 날짜(YYYYMMDD)를 입력하세요");
+    showStatus("Enter a valid 8-digit date (YYYYMMDD)");
     return;
   }
   if (dateInput) dateInput.value = seedStr;
@@ -1126,6 +1129,9 @@ function setup() {
   randomBtn = document.getElementById("randomBtn");
   clearBtn = document.getElementById("clearBtn");
   exportBtn = document.getElementById("exportBtn");
+  infoBtn = document.getElementById("infoBtn");
+  infoOverlay = document.getElementById("infoOverlay");
+  infoCloseBtn = document.getElementById("infoCloseBtn");
   statusMsg = document.getElementById("statusMsg");
 
   dateInput.addEventListener("input", () => {
@@ -1161,6 +1167,26 @@ function setup() {
 
   exportBtn.addEventListener("click", exportHighResPNG);
 
+  function setInfoOpen(open) {
+    if (!infoOverlay) return;
+    infoOverlay.classList.toggle("open", open);
+    infoOverlay.setAttribute("aria-hidden", open ? "false" : "true");
+  }
+
+  if (infoBtn && infoOverlay) {
+    infoBtn.addEventListener("click", () => {
+      setInfoOpen(!infoOverlay.classList.contains("open"));
+    });
+  }
+  if (infoCloseBtn) {
+    infoCloseBtn.addEventListener("click", () => setInfoOpen(false));
+  }
+  if (infoOverlay) {
+    infoOverlay.addEventListener("click", (e) => {
+      if (e.target === infoOverlay) setInfoOpen(false);
+    });
+  }
+
   applySeed(dateInput.value || CONFIG.DEFAULT_SEED);
 }
 
@@ -1181,7 +1207,20 @@ function windowResized() {
 }
 
 function keyPressed() {
+  if (keyCode === ESCAPE && infoOverlay && infoOverlay.classList.contains("open")) {
+    infoOverlay.classList.remove("open");
+    infoOverlay.setAttribute("aria-hidden", "true");
+    return false;
+  }
   if (document.activeElement === dateInput) return;
+  if (key === "i" || key === "I") {
+    if (infoOverlay) {
+      const next = !infoOverlay.classList.contains("open");
+      infoOverlay.classList.toggle("open", next);
+      infoOverlay.setAttribute("aria-hidden", next ? "false" : "true");
+    }
+    return false;
+  }
   if (key === "s" || key === "S") {
     exportHighResPNG();
     return false;
