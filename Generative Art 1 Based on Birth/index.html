@@ -110,6 +110,69 @@
     #statusMsg.visible {
       opacity: 1;
     }
+    #infoOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #infoOverlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .info-panel {
+      width: 100%;
+      max-width: 520px;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 20px 22px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .info-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .info-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+    .info-lead {
+      margin: 0 0 12px 0;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .info-list {
+      margin: 0 0 14px 0;
+      padding-left: 16px;
+    }
+    .info-list li {
+      margin-bottom: 6px;
+    }
+    .info-list strong {
+      color: #FFFFFF;
+    }
+    .info-footer {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
 </head>
@@ -133,10 +196,32 @@
       <button id="randomBtn" type="button" class="hud-btn">RND</button>
       <button id="clearBtn" type="button" class="hud-btn">CLR</button>
       <button id="exportBtn" type="button" class="hud-btn hud-btn-export">PNG</button>
+      <button id="infoBtn" type="button" class="hud-btn">INFO</button>
     </div>
   </header>
 
   <div id="statusMsg"></div>
+
+  <div id="infoOverlay" aria-hidden="true">
+    <div class="info-panel" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="info-header">
+        <span id="infoTitle" class="info-title">Generative Art 1 Based on Birth</span>
+        <button id="infoCloseBtn" type="button" class="hud-btn">CLOSE</button>
+      </div>
+      <p class="info-lead">
+        A deterministic monochrome celestial artwork driven by an 8-digit birthdate (YYYYMMDD), combining East Asian astronomical cycles with a yin-yang erosion flow field.
+      </p>
+      <ul class="info-list">
+        <li><strong>Astronomical Seed:</strong> Computes solar longitude, the Sexagenary cycle, 28 Lunar Mansions, and weekday luminaries to seed all PRNG and 2D noise fields.</li>
+        <li><strong>Yin-Yang Erosion Field:</strong> 640 agents continuously accumulate white trails and carve dark erosion around four irrational-period celestial orbits.</li>
+        <li><strong>Fenye Sectors:</strong> Active year, month, and day celestial sectors guide radial flow currents and outer meridian arcs.</li>
+        <li><strong>Ziwei Polaris Pupil &amp; Seven Luminaries {n/k}:</strong> A single Polaris core sits inside a breathing circular envelope woven from weekday Hanja stroke-count polygons with progressive endpoint gradients.</li>
+      </ul>
+      <div class="info-footer">
+        Controls: S Save PNG &middot; R Random Seed &middot; Space Play/Pause &middot; I / Esc Info
+      </div>
+    </div>
+  </div>
 
   <script src="./sketch.js"></script>
 </body>
